@@ -107,6 +107,19 @@ Write the stock images first and the GPT last. Each line is a separate EDL sessi
    with `read-all` in the next EDL session.
 4. Format data.
 
+   The recovery menu cannot be opened on the KYT33 stock recovery.
+   Instead, write to the `misc` partition to force the stock recovery to wipe data:
+
+   ```
+   python3 ../tool.py flash -p misc -i misc_wipe_data.img
+   ```
+
+   Then remove the SD card and power on the device.
+
+> [!NOTE]
+> Do not format data from a custom ROM's recovery. Custom ROM encryption is not
+> compatible with stock Android 8.1.
+
 ### How it works
 
 - `aboot` decides the Verified Boot version from the partition table only.
